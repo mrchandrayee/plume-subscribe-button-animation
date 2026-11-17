@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Subscribe Button Animation</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topline"><div class="window-dots"><i></i><i></i><i></i></div><span>Subscribe Button Animation</span><span class="topright">HTML · CSS · JS</span></header>
+<main class="scene">
+  <div class="heading">Subscribe Button<br><em>Animation</em></div>
+  <section class="card" aria-label="Newsletter subscription">
+    <form id="subscribeForm" novalidate>
+      <label class="sr-only" for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" placeholder="Email address" required>
+      <button id="subscribe" class="subscribe" type="submit">
+        <span class="subscribe__words"><span>Subscribe</span><span>Try again</span></span>
+        <span class="subscribe__face" aria-hidden="true"></span>
+      </button>
+      <svg class="plume__plane" viewBox="0 0 111 80" aria-hidden="true">
+        <polygon class="plume__facet" points="5,35 104,3 72,74"/>
+        <polygon class="plume__facet" points="5,35 72,74 49,42"/>
+        <polygon class="plume__facet" points="49,42 104,3 72,74"/>
+        <polygon class="plume__facet" points="49,42 72,74 63,45"/>
+      </svg>
+    </form>
+    <p class="message" id="message" aria-live="polite"> </p>
+  </section>
+  <div class="credit"><span>@</span> _code_and_chill_</div>
+</main>
+<section class="code-panels">
+  <article class="code-panel"><header><i class="html-dot"></i> index.html</header><pre><code><span class="comment">&lt;!-- four facets, two per half.
+     at --k θ their eight points
+     sit on the button's rect and
+     tilt it: the paper is the
+     button's face --&gt;</span>
+<span class="tag">&lt;span</span> <span class="attr">class="plume__seat"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">class="plume__btn"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class="plume__face"</span><span class="tag">&gt;&lt;/span&gt;</span>
+    <span class="tag">&lt;span</span> <span class="attr">class="plume__words"</span><span class="tag">&gt;</span>
+      <span class="tag">&lt;span&gt;</span>Subscribe<span class="tag">&lt;/span&gt;</span>
+      <span class="tag">&lt;span&gt;</span>Try again<span class="tag">&lt;/span&gt;</span>
+    <span class="tag">&lt;/span&gt;</span>
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/span&gt;</span>
+
+<span class="tag">&lt;svg</span> <span class="attr">class="plume__plane"</span>
+  <span class="attr">viewBox="0 0 111"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;polygon</span> <span class="attr">class="plume__facet"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;polygon</span> <span class="attr">class="plume__facet"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;polygon</span> <span class="attr">class="plume__facet"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;polygon</span> <span class="attr">class="plume__facet"</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/svg&gt;</span></code></pre></article>
+  <article class="code-panel"><header><i class="css-dot"></i> app.css</header><pre><code><span class="comment">/* a skin is TWO TONES AND A LIGHT.
+app.js shades every facet by its
+own normal, so the fold's colours
+are its geometry */</span>
+<span class="selector">.plume--neon</span> {
+  --field: <span class="value">#12151c</span>;
+  --accent: <span class="value">#2bffc8</span>;
+  --accent-off: <span class="value">#232c36</span>;
+  <span class="comment">/* paper on neon is 1.4:1, so the
+  label goes ink - the aiming
+  does not brighten, it INVERTS */</span>
+  --on-ink: <span class="value">#04150f</span>;
+  --paper-lit: <span class="value">#2bffc8</span>;
+  --paper-dark: <span class="value">#12937a</span>;
+}
+
+<span class="comment">/* 1x1 viewBox, overflow visible: one
+user unit is one pixel, so the
+points are plain px from the seat */</span>
+<span class="selector">.plume__plane</span> {
+  width: 1px; height: 1px;
+  transform: translate(var(--px),
+                      var(--py));
+}</code></pre></article>
+  <article class="code-panel"><header><i class="js-dot"></i> app.js</header><pre><code><span class="comment">// measured off the reference at
+// 60fps: the tent is EXACTLY the
+// inscribed triangle, and the
+// dihedral closes to 72°</span>
+<span class="kw">const</span> HALF = [
+  { r:[0, -.5], t:[0, -.5] }, <span class="comment">// A</span>
+  { r:[1, .5], t:[0, -.5] }, <span class="comment">// Q</span>
+  { r:[1, -.5], t:[.242, -.5] }, <span class="comment">// P</span>
+  { r:[0, -.5], t:[.048, -.44] }, <span class="comment">// D</span>
+];
+
+<span class="comment">// --k walks the vertices, --dih
+// closes the halves. ONE number for
+// both makes the tent grow while it
+// narrows, so it ends up a spike</span>
+<span class="kw">const</span> flat = HALF.map(([r,t]) =&gt;
+  v3((r[0] * (1 - k) + t[0] * k) * w,
+     (r[1] * (1 - k) + t[1] * k) * h));
+
+<span class="comment">// paper has no back</span>
+<span class="kw">let</span> n = norm(cross(sub(q, p),
+                   sub(r, p)));
+<span class="kw">if</span> (n.z &lt; 0) n = neg(n);</code></pre></article>
+</section>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,42 @@
+/* Source fragments visible in the video code panels.
+   The panels are partial; this file records only what is legible. */
+
+// index.html — visible component structure
+<span class="plume__seat">
+  <button class="plume__btn">
+    <span class="plume__face"></span>
+    <span class="plume__words">
+      <span>Subscribe</span>
+      <span>Try again</span>
+    </span>
+  </button>
+</span>
+<svg class="plume__plane" viewBox="0 0 1 1">
+  <polygon class="plume__facet"/>
+  <polygon class="plume__facet"/>
+  <polygon class="plume__facet"/>
+  <polygon class="plume__facet"/>
+</svg>
+
+/* app.css — visible theme tokens */
+.plume--neon {
+  --field: #12151c;
+  --accent: #2bffc8;
+  --accent-off: #232c36;
+  --on-ink: #04150f;
+  --paper-lit: #2bffc8;
+  --paper-dark: #12937a;
+}
+.plume__plane {
+  width: 1px;
+  height: 1px;
+  transform: translate(var(--px), var(--py));
+}
+
+/* app.js — visible geometry constants */
+const HALF = [
+  { r:[0, -.5], t:[0, -.5] },       // A
+  { r:[1, .5], t:[0, -.5] },        // Q
+  { r:[1, -.5], t:[.242, -.5] },    // P
+  { r:[0, -.5], t:[.048, -.44] },   // D
+];
